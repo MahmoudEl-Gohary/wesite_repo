@@ -1,0 +1,594 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────
+   DESIGN DIRECTION: "Clinical Precision"
+   — Deep navy + electric blue + ice white
+   — Sharp geometry, confident spacing
+   — Medical-grade legibility with editorial flair
+   ───────────────────────────────────────────── */
+
+:root {
+  /* ── Core spacing & sizing ── */
+  --font-size: 15px;
+  --radius: 0.5rem;
+
+  /* ── Base surface palette ── */
+  --background:          #f7f9fc;
+  --foreground:          #0c1220;
+  --card:                #ffffff;
+  --card-foreground:     #0c1220;
+  --popover:             #ffffff;
+  --popover-foreground:  #0c1220;
+
+  /* ── Brand primaries ── */
+  --primary:             #1348d4;          /* vivid cobalt — decisive, clinical */
+  --primary-foreground:  #ffffff;
+
+  /* ── Secondary / muted tones ── */
+  --secondary:           #eef2fb;
+  --secondary-foreground:#1348d4;
+  --muted:               #e8edf5;
+  --muted-foreground:    #627090;
+  --accent:              #dce8ff;
+  --accent-foreground:   #0e2f94;
+
+  /* ── Semantic states ── */
+  --destructive:         #c8173a;
+  --destructive-foreground: #ffffff;
+
+  /* ── Form controls ── */
+  --border:              rgba(19, 72, 212, 0.12);
+  --input:               transparent;
+  --input-background:    #eef2fb;
+  --switch-background:   #bcc8e0;
+  --ring:                rgba(19, 72, 212, 0.35);
+
+  /* ── Data viz ── */
+  --chart-1: #1348d4;
+  --chart-2: #06b6d4;
+  --chart-3: #7c3aed;
+  --chart-4: #059669;
+  --chart-5: #d97706;
+
+  /* ── Sidebar ── */
+  --sidebar:                    #0b1629;
+  --sidebar-foreground:         #c8d8f0;
+  --sidebar-primary:            #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:             #162240;
+  --sidebar-accent-foreground:  #e2ecff;
+  --sidebar-border:             rgba(59, 130, 246, 0.1);
+  --sidebar-ring:               rgba(59, 130, 246, 0.4);
+
+  /* ── Medical / RadiologyAI brand tokens ── */
+  --medical-primary:            #1348d4;
+  --medical-primary-dark:       #0e2f94;
+  --medical-primary-foreground: #ffffff;
+  --medical-secondary:          #4f83f1;
+  --medical-accent:             #00c2d4;          /* teal accent — scan/imaging feel */
+  --medical-border:             #dde6f5;
+  --medical-bg-light:           #f7f9fc;
+  --medical-bg-panel:           #eef2fb;
+
+  /* ── Feature-specific chips ── */
+  --medical-report:             #1348d4;
+  --medical-report-foreground:  #ffffff;
+  --medical-qa:                 #6d28d9;
+  --medical-qa-foreground:      #ffffff;
+  --medical-ai:                 #b45309;
+  --medical-ai-foreground:      #fff7ed;
+  --medical-success:            #059669;
+
+  /* ── Sidebar surface ── */
+  --medical-sidebar-bg:         #080f1e;
+  --medical-sidebar-hover:      #101e35;
+  --medical-sidebar-active:     #162d58;
+
+  /* ── Gradient anchors ── */
+  --medical-gradient-from:      #0e2f94;
+  --medical-gradient-to:        #1348d4;
+
+  /* ── Typography ── */
+  --font-sans:           'DM Sans', sans-serif;
+  --font-mono:           'Space Mono', monospace;
+  --font-display:        'Fraunces', serif;
+  --font-weight-medium:  500;
+  --font-weight-normal:  400;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE
+   — True deep navy, not pure black
+   — Electric blue lifts in dark context
+   ───────────────────────────────────────────── */
+.dark {
+  --background:          #080f1e;
+  --foreground:          #e2ecff;
+  --card:                #0c1629;
+  --card-foreground:     #e2ecff;
+  --popover:             #0c1629;
+  --popover-foreground:  #e2ecff;
+
+  --primary:             #4f83f1;
+  --primary-foreground:  #ffffff;
+
+  --secondary:           #12213f;
+  --secondary-foreground:#93b4f8;
+  --muted:               #111e38;
+  --muted-foreground:    #7a96c4;
+  --accent:              #162240;
+  --accent-foreground:   #93b4f8;
+
+  --destructive:         #e84060;
+  --destructive-foreground: #fff0f3;
+
+  --border:              rgba(79, 131, 241, 0.14);
+  --input:               #111e38;
+  --input-background:    #111e38;
+  --switch-background:   #2a3f6a;
+  --ring:                rgba(79, 131, 241, 0.45);
+
+  --chart-1: #4f83f1;
+  --chart-2: #22d3ee;
+  --chart-3: #a78bfa;
+  --chart-4: #34d399;
+  --chart-5: #fbbf24;
+
+  --sidebar:                    #05090f;
+  --sidebar-foreground:         #a8c0e8;
+  --sidebar-primary:            #4f83f1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:             #101e35;
+  --sidebar-accent-foreground:  #d0e0ff;
+  --sidebar-border:             rgba(79, 131, 241, 0.08);
+  --sidebar-ring:               rgba(79, 131, 241, 0.4);
+
+  --medical-primary:            #4f83f1;
+  --medical-primary-dark:       #3b6ce0;
+  --medical-primary-foreground: #ffffff;
+  --medical-secondary:          #7daaf7;
+  --medical-accent:             #22d3ee;
+  --medical-border:             rgba(79, 131, 241, 0.18);
+  --medical-bg-light:           #0c1629;
+  --medical-bg-panel:           #080f1e;
+
+  --medical-report:             #4f83f1;
+  --medical-report-foreground:  #ffffff;
+  --medical-qa:                 #a78bfa;
+  --medical-qa-foreground:      #ffffff;
+  --medical-ai:                 #fbbf24;
+  --medical-ai-foreground:      #1c0f00;
+  --medical-success:            #34d399;
+
+  --medical-sidebar-bg:         #020712;
+  --medical-sidebar-hover:      #0c1629;
+  --medical-sidebar-active:     #152548;
+
+  --medical-gradient-from:      #0e2f94;
+  --medical-gradient-to:        #4f83f1;
+}
+
+/* ─────────────────────────────────────────────
+   TAILWIND THEME MAPPING
+   ───────────────────────────────────────────── */
+@theme inline {
+  --color-background:              var(--background);
+  --color-foreground:              var(--foreground);
+  --color-card:                    var(--card);
+  --color-card-foreground:         var(--card-foreground);
+  --color-popover:                 var(--popover);
+  --color-popover-foreground:      var(--popover-foreground);
+  --color-primary:                 var(--primary);
+  --color-primary-foreground:      var(--primary-foreground);
+  --color-secondary:               var(--secondary);
+  --color-secondary-foreground:    var(--secondary-foreground);
+  --color-muted:                   var(--muted);
+  --color-muted-foreground:        var(--muted-foreground);
+  --color-accent:                  var(--accent);
+  --color-accent-foreground:       var(--accent-foreground);
+  --color-destructive:             var(--destructive);
+  --color-destructive-foreground:  var(--destructive-foreground);
+  --color-border:                  var(--border);
+  --color-input:                   var(--input);
+  --color-input-background:        var(--input-background);
+  --color-switch-background:       var(--switch-background);
+  --color-ring:                    var(--ring);
+  --color-chart-1:                 var(--chart-1);
+  --color-chart-2:                 var(--chart-2);
+  --color-chart-3:                 var(--chart-3);
+  --color-chart-4:                 var(--chart-4);
+  --color-chart-5:                 var(--chart-5);
+  --radius-sm:                     calc(var(--radius) - 3px);
+  --radius-md:                     var(--radius);
+  --radius-lg:                     calc(var(--radius) + 4px);
+  --radius-xl:                     calc(var(--radius) + 10px);
+  --color-sidebar:                 var(--sidebar);
+  --color-sidebar-foreground:      var(--sidebar-foreground);
+  --color-sidebar-primary:         var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:          var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:          var(--sidebar-border);
+  --color-sidebar-ring:            var(--sidebar-ring);
+  --color-medical-primary:         var(--medical-primary);
+  --color-medical-primary-dark:    var(--medical-primary-dark);
+  --color-medical-primary-foreground: var(--medical-primary-foreground);
+  --color-medical-secondary:       var(--medical-secondary);
+  --color-medical-border:          var(--medical-border);
+  --color-medical-bg-light:        var(--medical-bg-light);
+  --color-medical-bg-panel:        var(--medical-bg-panel);
+  --color-medical-report:          var(--medical-report);
+  --color-medical-report-foreground: var(--medical-report-foreground);
+  --color-medical-qa:              var(--medical-qa);
+  --color-medical-qa-foreground:   var(--medical-qa-foreground);
+  --color-medical-ai:              var(--medical-ai);
+  --color-medical-ai-foreground:   var(--medical-ai-foreground);
+  --color-medical-success:         var(--medical-success);
+  --color-medical-accent:          var(--medical-accent);
+  --color-medical-sidebar-bg:      var(--medical-sidebar-bg);
+  --color-medical-sidebar-hover:   var(--medical-sidebar-hover);
+  --color-medical-sidebar-active:  var(--medical-sidebar-active);
+  --color-medical-gradient-from:   var(--medical-gradient-from);
+  --color-medical-gradient-to:     var(--medical-gradient-to);
+
+  /* Font family tokens */
+  --font-family-sans:    var(--font-sans);
+  --font-family-mono:    var(--font-mono);
+  --font-family-display: var(--font-display);
+}
+
+/* ─────────────────────────────────────────────
+   BASE LAYER
+   ───────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--font-size);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  /* ── Heading scale — clean, confident, medical-grade ── */
+  h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    line-height: 1.5;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  input, textarea, select {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* Monospaced elements — scan IDs, codes, timestamps */
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  /* Sharp focus ring — accessible and on-brand */
+  :focus-visible {
+    outline: 2px solid var(--medical-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    background: rgba(19, 72, 212, 0.18);
+    color: var(--foreground);
+  }
+
+  /* Scrollbar — subtle, on-brand */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--medical-secondary);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   COMPONENT LAYER
+   ───────────────────────────────────────────── */
+@layer components {
+
+  /* ── Primary gradient — main CTA buttons, header accents ── */
+  .bg-medical-gradient {
+    background: linear-gradient(135deg, var(--medical-gradient-from) 0%, var(--medical-gradient-to) 100%);
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bg-medical-gradient:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 4px 20px rgba(19, 72, 212, 0.35);
+  }
+
+  /* ── Teal-blue accent gradient — scan/imaging panels ── */
+  .bg-medical-gradient-subtle {
+    background: linear-gradient(135deg, var(--medical-primary) 0%, var(--medical-accent) 100%);
+  }
+
+  /* ── Sidebar — deep navy with subtle gradient ── */
+  .bg-sidebar-gradient {
+    background: linear-gradient(180deg, var(--medical-sidebar-bg) 0%, #070d1c 60%, #040810 100%);
+  }
+
+  /* ── Glass card — for overlay panels, modals, tooltips ── */
+  .card-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(19, 72, 212, 0.1);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 4px 16px rgba(0,0,0,0.06);
+  }
+  .dark .card-glass {
+    background: rgba(12, 22, 41, 0.75);
+    border-color: rgba(79, 131, 241, 0.12);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.2),
+      0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ── Elevated card — primary content cards ── */
+  .card-elevated {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 4px 12px rgba(0,0,0,0.05),
+      0 0 0 1px rgba(19,72,212,0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-elevated:hover {
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.06),
+      0 8px 24px rgba(19,72,212,0.1),
+      0 0 0 1px rgba(19,72,212,0.08);
+    transform: translateY(-1px);
+  }
+
+  /* ── Glow effects ── */
+  .shadow-glow-blue {
+    box-shadow:
+      0 0 0 1px rgba(19, 72, 212, 0.15),
+      0 4px 20px rgba(19, 72, 212, 0.25),
+      0 12px 48px rgba(19, 72, 212, 0.12);
+  }
+  .shadow-glow-sm {
+    box-shadow:
+      0 0 0 1px rgba(19, 72, 212, 0.1),
+      0 2px 10px rgba(19, 72, 212, 0.18);
+  }
+  .shadow-glow-teal {
+    box-shadow:
+      0 0 0 1px rgba(0, 194, 212, 0.15),
+      0 4px 20px rgba(0, 194, 212, 0.2);
+  }
+
+  /* ── Sidebar nav item states ── */
+  .sidebar-item {
+    border-radius: var(--radius);
+    transition: background 0.15s ease, color 0.15s ease;
+    color: var(--sidebar-foreground);
+  }
+  .sidebar-item:hover {
+    background: var(--medical-sidebar-hover);
+    color: #e2ecff;
+  }
+  .sidebar-item.active {
+    background: var(--medical-sidebar-active);
+    color: #ffffff;
+    box-shadow: inset 2px 0 0 var(--medical-primary);
+  }
+
+  /* ── Medical status badges ── */
+  .badge-report {
+    background: rgba(19, 72, 212, 0.1);
+    color: var(--medical-primary);
+    border: 1px solid rgba(19, 72, 212, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.2em 0.55em;
+  }
+  .badge-qa {
+    background: rgba(109, 40, 217, 0.1);
+    color: var(--medical-qa);
+    border: 1px solid rgba(109, 40, 217, 0.18);
+  }
+  .badge-ai {
+    background: rgba(180, 83, 9, 0.08);
+    color: var(--medical-ai);
+    border: 1px solid rgba(180, 83, 9, 0.15);
+  }
+  .badge-success {
+    background: rgba(5, 150, 105, 0.1);
+    color: var(--medical-success);
+    border: 1px solid rgba(5, 150, 105, 0.18);
+  }
+
+  /* ── Report / scan ID label — monospace precision ── */
+  .scan-id {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Divider with label ── */
+  .divider-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .divider-label::before,
+  .divider-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Input field — clinical, precise ── */
+  .input-medical {
+    background: var(--input-background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input-medical:focus {
+    border-color: var(--medical-primary);
+    box-shadow: 0 0 0 3px rgba(19, 72, 212, 0.12);
+    outline: none;
+  }
+
+  /* ── Grid background for imaging panels ── */
+  .bg-scan-grid {
+    background-image:
+      linear-gradient(rgba(19,72,212,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19,72,212,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── Animated pulse — for live/active scan indicators ── */
+  .pulse-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--medical-success);
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: var(--medical-success);
+    opacity: 0.4;
+    animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(0.8); opacity: 0.4; }
+    50%       { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* ── Shimmer loading state ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted) 0%,
+      var(--accent) 50%,
+      var(--muted) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* ── Fade-in entrance ── */
+  .animate-fade-in {
+    animation: fade-in 0.35s ease both;
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+}
