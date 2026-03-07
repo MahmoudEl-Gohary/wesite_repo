@@ -28,6 +28,9 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+    allowedHosts: [
+      '5173-01kk2j4248rff25rmsjv1ny3p8.cloudspaces.litng.ai',
+    ],
   },
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
